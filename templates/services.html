@@ -1,0 +1,68 @@
+﻿{% extends "layout.html" %}
+{% block title %}Imanes Gift Atelier | Aanbod{% endblock %}
+{% set active_page = "services" %}
+
+{% block content %}
+  <section class="hero" style="padding: 120px 0 80px; background: var(--surface);">
+    <div class="container" data-animate="fade-up">
+      <span class="eyebrow">Aanbod</span>
+      <h1 class="hero__headline">Services die het verhaal van jouw merk dragen</h1>
+      <p class="hero__body">Onze trajecten zijn modulair. Kies een basispakket of laat ons een curated mix samenstellen voor jouw evenement, productlaunch of hospitality moment.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" data-animate="fade-up">
+      <div class="grid">
+        <article class="card">
+          <h3 class="card__title">Invitation architecture</h3>
+          <p class="card__body">Briefing, concept ontwikkeling en productie van uitnodigingen, save-the-dates en day-of stationery.</p>
+          <ul class="card__list">
+            <li>Brand & tone-of-voice alignment</li>
+            <li>Sample kit & prototyping</li>
+            <li>Volledige fulfilment & verzending</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Curated gifting</h3>
+          <p class="card__body">Kleinschalige producties en limited gift runs met lokale leveranciers en custom verpakking.</p>
+          <ul class="card__list">
+            <li>Sourcing & co-packing</li>
+            <li>Personalisatie onsite of offsite</li>
+            <li>Worldwide shipping options</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Tablescape direction</h3>
+          <p class="card__body">Tafel- en zone-ontwerp, signage en styling manuals zodat je eventteam zonder twijfel kan opbouwen.</p>
+          <ul class="card__list">
+            <li>Set dressing & styling guide</li>
+            <li>Props, textiel, placecards</li>
+            <li>On-site styling optioneel</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="split__content" data-animate="fade-right">
+        <span class="eyebrow">Workflow</span>
+        <h2>Van intake tot levering in vier fases</h2>
+        <p>Het Rhode-inspirerende framework dat we hanteren: strak in planning, zacht in uitstraling.</p>
+        <ul class="details">
+          <li><strong>01 • Intake</strong><br>Strategische call met moodboard en doelstellingen.</li>
+          <li><strong>02 • Samples</strong><br>Tactiele test prints, materialen en personalisatievoorstellen.</li>
+          <li><strong>03 • Productie</strong><br>Kleinschalige atelier-run of externe productie met QA.</li>
+          <li><strong>04 • Delivery</strong><br>Fulfilment, tracking en optioneel onsite styling team.</li>
+        </ul>
+      </div>
+      <div class="split__media" data-animate="fade-left">
+        <img src="{{ url_for('static', filename='img/gfts4.jpg') }}" alt="Styling process" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+{% endblock %}
+

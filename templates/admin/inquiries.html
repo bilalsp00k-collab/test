@@ -1,0 +1,64 @@
+﻿{% extends "layout.html" %}
+{% block title %}Imanes Gift Atelier | Verzoeken overzicht{% endblock %}
+
+{% block content %}
+  <section class="section intro-section">
+    <div class="container intro" data-animate="fade-up">
+      <span class="eyebrow">Beheer</span>
+      <h1>Ingekomen verzoeken</h1>
+      <p>Overzicht van alle aanvragen die via de site zijn verstuurd. Gebruik de referentie om vervolgacties te plannen.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container admin-table-wrap" data-animate="fade-up">
+      {% if inquiries %}
+                <div class="table-scroll">
+                    <table class="data-table">
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Referentie</th>
+                <th>Naam</th>
+                <th>E-mail</th>
+                <th>Telefoon</th>
+                <th>Adres</th>
+                <th>Service</th>
+                <th>Datum/periode</th>
+                <th>Budget</th>
+                <th>Status</th>
+                <th>Bericht</th>
+                <th>Acties</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in inquiries %}
+              <tr>
+                <td data-label="Datum">{{ item.submitted_at }}</td>
+                <td data-label="Referentie">{{ item.reference }}</td>
+                <td data-label="Naam">{{ item.name }}</td>
+                <td data-label="E-mail"><a href="mailto:{{ item.email }}">{{ item.email }}</a></td>
+                <td data-label="Telefoon"><a href="tel:{{ item.phone }}">{{ item.phone }}</a></td>
+                <td data-label="Adres">{{ item.address_line or '-' }}</td>
+                <td data-label="Service">{{ item.service_label }}</td>
+                <td data-label="Datum/periode">{{ item.event_date or '-' }}</td>
+                <td data-label="Budget">{{ item.budget_label }}</td>
+                <td data-label="Status"><span class="status-pill status-pill--{{ item.delivery_status }}">{{ item.delivery_status_label }}</span></td>
+                <td data-label="Bericht">{{ item.message or '-' }}</td>
+                <td data-label="Acties">
+                  <form method="post" action="{{ url_for('archive_inquiry', inquiry_id=item.id) }}" onsubmit="return confirm('Weet je zeker dat je deze aanvraag wilt archiveren?')">
+                    <button type="submit" class="btn btn--primary btn--small">Archiveren</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p>Er zijn nog geen verzoeken opgeslagen of de database is niet bereikbaar.</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
+

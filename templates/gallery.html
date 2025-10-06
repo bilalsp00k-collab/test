@@ -1,0 +1,80 @@
+﻿{% extends "layout.html" %}
+{% block title %}Imanes Gift Atelier | Portfolio{% endblock %}
+{% set active_page = "gallery" %}
+
+{% block content %}
+  <section class="hero" style="padding: 120px 0 60px; background: var(--surface);">
+    <div class="container" data-animate="fade-up">
+      <span class="eyebrow">Portfolio</span>
+      <h1 class="hero__headline">Recent work & texturen</h1>
+      <p class="hero__body">Een selectie van bruiloften, launches en hospitality momenten waarvoor we stationery, gifting en styling ontwikkelden.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="gallery-grid" data-animate="fade-up">
+        <figure>
+          <img src="{{ url_for('static', filename='img/gfts1.jpg') }}" alt="Dinner setting" loading="lazy">
+          <figcaption>Intieme dinner setting in zachte beige tinten.</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ url_for('static', filename='img/gfts2.jpg') }}" alt="Gift box" loading="lazy">
+          <figcaption>Welkomstbox met custom typografie & scent layering.</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ url_for('static', filename='img/gfts3.jpg') }}" alt="Atelier desk" loading="lazy">
+          <figcaption>Materialenlibrary - lint, wax en stationery samples.</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ url_for('static', filename='img/gfts4.jpg') }}" alt="Workshop" loading="lazy">
+          <figcaption>Onsite workshop voor creative teams, Amsterdam.</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ url_for('static', filename='img/gfts5.jpg') }}" alt="Invitation suite" loading="lazy">
+          <figcaption>Minimal invitation suite in ivory, finished met wax seal.</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ url_for('static', filename='img/imge6.jpg') }}" alt="Baby shower favor" loading="lazy">
+          <figcaption>Babyshower favor met gepersonaliseerde linten en zachte texturen.</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ url_for('static', filename='img/imge7.jpg') }}" alt="Geboortekaartje en doosje" loading="lazy">
+          <figcaption>Geboortedoosje en announcement card in blush en parelmoer details.</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ url_for('static', filename='img/imge8.jpg') }}" alt="Corporate gifting" loading="lazy">
+          <figcaption>Corporate gifting presentatie met layered monogram en droogbloemen.</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ url_for('static', filename='img/imge9.jpg') }}" alt="Tablescape" loading="lazy">
+          <figcaption>Tablescape blueprint geleverd in numbered kits.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" data-animate="fade-up">
+      <div class="section__header">
+        <span class="eyebrow">Werkwijze</span>
+        <h2>Elke fase transparant en tastbaar</h2>
+      </div>
+      <div class="split">
+        <div class="card">
+          <h3 class="card__title">Mood- & materialenbox</h3>
+          <p class="card__body">Na intake ontvang je een tactile kit met papier, lint, labels en geur samples.</p>
+        </div>
+        <div class="card">
+          <h3 class="card__title">Digital track & trace</h3>
+          <p class="card__body">Volg productie, personalisatie en verzending via een gedeelde workflow.</p>
+        </div>
+        <div class="card">
+          <h3 class="card__title">Onsite styling guide</h3>
+          <p class="card__body">We leveren instructies, visuals en props zodat lokale teams feilloos opbouwen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+

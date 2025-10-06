@@ -1,0 +1,121 @@
+﻿{% extends 'layout.html' %}
+{% block title %}Imanes Gift Atelier | Doe een verzoek{% endblock %}
+{% set active_page = 'contact' %}
+{% set form = form_data if form_data is defined else {} %}
+
+{% block content %}
+  <section class="hero" style="padding: 120px 0 60px; background: var(--surface);">
+    <div class="container" data-animate="fade-up">
+      <span class="eyebrow">Doe een verzoek</span>
+      <h1 class="hero__headline">Laat ons weten welke beleving je wilt creeren</h1>
+      <p class="hero__body">Binnen 48 uur koppelen we terug met timing, materialen en een transparante offerte.</p>
+    </div>
+  </section>
+
+  <section class="section section--inquiry">
+    <div class="form-board" data-animate="fade-up">
+      <div class="form-board__card">
+        <form id="requestForm" method="post" action="{{ url_for('submit_request') }}" novalidate data-endpoint="{{ url_for('api_create_inquiry') }}">
+          <h2 class="form-board__title">Plan jouw gesprek</h2>
+          <p class="form-board__intro">Vul de details hieronder in. We nemen binnen 48 uur contact met je op met een voorstel of intake-afspraak.</p>
+          <div class="form__group">
+            <label for="name">Naam</label>
+            <input type="text" id="name" name="name" required placeholder="Voor- en achternaam" value="{{ form.get('name','') }}">
+            {% if form_errors.get('name') %}<span class="form__error">{{ form_errors['name'] }}</span>{% endif %}
+          </div>
+          <div class="form__group form__group--split">
+            <div>
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" required placeholder="jij@example.com" value="{{ form.get('email','') }}">
+              {% if form_errors.get('email') %}<span class="form__error">{{ form_errors['email'] }}</span>{% endif %}
+            </div>
+            <div>
+              <label for="phone">Telefoon</label>
+              <input type="tel" id="phone" name="phone" required placeholder="06 12 34 56 78" value="{{ form.get('phone','') }}">
+              {% if form_errors.get('phone') %}<span class="form__error">{{ form_errors['phone'] }}</span>{% endif %}
+            </div>
+          </div>
+          <div class="form__group form__group--split form__group--address">
+            <div>
+              <label for="street">Straat en huisnummer</label>
+              <input type="text" id="street" name="street" placeholder="Bijv. Westblaak 123" value="{{ form.get('street','') }}">
+              {% if form_errors.get('street') %}<span class="form__error">{{ form_errors['street'] }}</span>{% endif %}
+            </div>
+            <div>
+              <label for="city">Plaats</label>
+              <input type="text" id="city" name="city" placeholder="Bijv. Rotterdam" value="{{ form.get('city','') }}">
+              {% if form_errors.get('city') %}<span class="form__error">{{ form_errors['city'] }}</span>{% endif %}
+            </div>
+            <div>
+              <label for="postcode">Postcode</label>
+              <input type="text" id="postcode" name="postcode" placeholder="Bijv. 3012 KJ" value="{{ form.get('postcode','') }}">
+              {% if form_errors.get('postcode') %}<span class="form__error">{{ form_errors['postcode'] }}</span>{% endif %}
+            </div>
+          </div>
+          <div class="form__group">
+            <label for="service">Aanvraag</label>
+            {% set service_value = form.get('service','') %}
+            <select id="service" name="service" required>
+              <option value="">Maak een keuze</option>
+              <option value="uitnodigingen"{% if service_value == 'uitnodigingen' %} selected{% endif %}>Uitnodigingen & stationery</option>
+              <option value="bedankjes"{% if service_value == 'bedankjes' %} selected{% endif %}>Keepsake gift boxes</option>
+              <option value="baby-geboorte"{% if service_value == 'baby-geboorte' %} selected{% endif %}>Babyshower & geboorte cadeaus</option>
+              <option value="tafel-styling"{% if service_value == 'tafel-styling' %} selected{% endif %}>Table styling kits</option>
+              <option value="workshop"{% if service_value == 'workshop' %} selected{% endif %}>Workshop of team event</option>
+              <option value="anders"{% if service_value == 'anders' %} selected{% endif %}>Anders, vertel meer</option>
+            </select>
+            {% if form_errors.get('service') %}<span class="form__error">{{ form_errors['service'] }}</span>{% endif %}
+          </div>
+          <div class="form__group form__group--split">
+            <div>
+              <label for="eventDate">Datum of periode</label>
+              <input type="date" id="eventDate" name="eventDate" value="{{ form.get('eventDate','') }}">
+            </div>
+            <div>
+              <label for="budget">Indicatie budget</label>
+              {% set budget_value = form.get('budget','') %}
+              <select id="budget" name="budget">
+                <option value="">Aanbevolen range</option>
+                <option value="tot-250"{% if budget_value == 'tot-250' %} selected{% endif %}>Tot EUR250</option>
+                <option value="250-750"{% if budget_value == '250-750' %} selected{% endif %}>EUR250 - EUR750</option>
+                <option value="750-1500"{% if budget_value == '750-1500' %} selected{% endif %}>EUR750 - EUR1500</option>
+                <option value="1500-plus"{% if budget_value == '1500-plus' %} selected{% endif %}>Meer dan EUR1500</option>
+              </select>
+            </div>
+          </div>
+          <div class="form__group">
+            <label for="message">Vertel ons over jouw moment</label>
+            <textarea id="message" name="message" rows="4" required placeholder="Bijvoorbeeld locatie, aantal gasten en gewenste beleving">{{ form.get('message','') }}</textarea>
+            {% if form_errors.get('message') %}<span class="form__error">{{ form_errors['message'] }}</span>{% endif %}
+          </div>
+          <div class="form__group">
+            <label class="checkbox">
+              <input type="checkbox" id="updates" name="updates"{% if form.get('updates') %} checked{% endif %}>
+              <span>Stuur mij atelier updates en sneak peeks.</span>
+            </label>
+          </div>
+          <button class="btn btn--primary btn--full" type="submit" id="submitBtn"><span>Verstuur mijn verzoek</span></button>
+          <p class="form__feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="form-board__card form-board__card--meta">
+        <div class="meta-block">
+          <h3>Adres</h3>
+          <p>Westblaak 123<br>3012 KJ Rotterdam</p>
+        </div>
+        <div class="meta-block">
+          <h3>Contact</h3>
+          <p><a href="mailto:imanesgiftatelier@gmail.com">imanesgiftatelier@gmail.com</a><br><a href="tel:+31612345678">+31 6 12 34 56 78</a></p>
+        </div>
+        <div class="meta-block">
+          <h3>Bespoke trajecten</h3>
+          <p>Vanaf EUR250 voor stationery, EUR750 voor gifting, schaalbaar per aanvraag.</p>
+        </div>
+        <div class="meta-block">
+          <h3>Bezoek</h3>
+          <p>Atelier op afspraak • di t/m za<br>Digitale consults wereldwijd</p>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

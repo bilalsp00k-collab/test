@@ -1,0 +1,66 @@
+﻿{% extends "layout.html" %}
+{% block title %}Imanes Gift Atelier | Verzoek ontvangen{% endblock %}
+
+{% block content %}
+  <section class="section intro-section">
+    <div class="container intro" data-animate="fade-up">
+      <span class="eyebrow">Bedankt</span>
+      <h1>We hebben jouw verzoek ontvangen</h1>
+      {% if inquiry %}
+        <p>Referentie <strong>{{ inquiry.reference }}</strong>. We nemen binnen 48 uur contact op via {{ inquiry.email }} of telefonisch.</p>
+      {% else %}
+        <p>We konden geen verzoek vinden met deze referentie. Neem contact met ons op als je hulp nodig hebt.</p>
+      {% endif %}
+      <a class="btn btn--primary" href="{{ url_for('home') }}">Terug naar home</a>
+    </div>
+  </section>
+
+  {% if inquiry %}
+  <section class="section">
+    <div class="container confirmation" data-animate="fade-up">
+      <div class="confirmation__card">
+        <h2>Jouw gegevens</h2>
+        <dl>
+          <div>
+            <dt>Naam</dt>
+            <dd>{{ inquiry.name }}</dd>
+          </div>
+          <div>
+            <dt>E-mail</dt>
+            <dd>{{ inquiry.email }}</dd>
+          </div>
+          <div>
+            <dt>Telefoon</dt>
+            <dd>{{ inquiry.phone }}</dd>
+          </div>
+          <div>
+            <dt>Adres</dt>
+            <dd>{{ inquiry.address_line or '-' }}</dd>
+          </div>
+          <div>
+            <dt>Service</dt>
+            <dd>{{ inquiry.service_label }}</dd>
+          </div>
+          <div>
+            <dt>Datum of periode</dt>
+            <dd>{{ inquiry.event_date or 'Nog niet bekend' }}</dd>
+          </div>
+          <div>
+            <dt>Budget</dt>
+            <dd>{{ inquiry.budget_label }}</dd>
+          </div>
+          <div>
+            <dt>Updates ontvangen</dt>
+            <dd>{{ 'Ja' if inquiry.wants_updates else 'Nee' }}</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="confirmation__card">
+        <h2>Bericht</h2>
+        <p>{{ inquiry.message or 'Geen aanvullend bericht.' }}</p>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+{% endblock %}
+

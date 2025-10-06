@@ -1,0 +1,239 @@
+﻿{% extends 'layout.html' %}
+{% set active_page = 'home' %}
+{% block title %}Imanes Gift Atelier | Handgemaakte attenties & styling{% endblock %}
+
+{% block content %}
+<section class="hero hero--immersive">
+  <div class="hero__background" data-hero-slideshow>
+    <div class="hero__slide is-active" style="background-image: url('{{ url_for('static', filename='img/gfts2.jpg') }}');" aria-hidden="true"></div>
+    <div class="hero__slide" style="background-image: url('{{ url_for('static', filename='img/imge6.jpg') }}');" aria-hidden="true"></div>
+    <div class="hero__slide" style="background-image: url('{{ url_for('static', filename='img/imge7.jpg') }}');" aria-hidden="true"></div>
+    <div class="hero__slide" style="background-image: url('{{ url_for('static', filename='img/imge8.jpg') }}');" aria-hidden="true"></div>
+    <div class="hero__slide" style="background-image: url('{{ url_for('static', filename='img/imge9.jpg') }}');" aria-hidden="true"></div>
+  </div>
+  <div class="hero__backdrop"></div>
+  <div class="container hero__inner" data-animate="fade-up">
+    <span class="eyebrow">Imanes Gift Atelier</span>
+    <h1 class="hero__headline">Vier bijzondere momenten met design op maat</h1>
+    <p class="hero__body">Van babyshowers tot jubilea: keepsake gifts, stationery en styling op maat, met de hand gemaakt in ons atelier.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="{{ url_for('contact') }}">Start een verzoek</a>
+      <a class="btn btn--ghost" href="{{ url_for('services') }}">Bekijk het aanbod</a>
+    </div>
+    <p class="hero__caption">Handgemaakt in Rotterdam - wereldwijd verzonden</p>
+  </div>
+</section>
+
+<section class="section story">
+  <div class="container">
+    <div class="story__inner" data-animate="fade-up">
+      <span class="eyebrow">Ons atelier</span>
+      <h2>Persoonlijke attenties die voelen als een warme omhelzing</h2>
+      <p>We combineren luxe materialen met zachte kleuren, zodat jouw gasten een onvergetelijke eerste indruk krijgen. Kies uit onze curated collecties of laat een volledig nieuw concept ontwerpen voor jouw event.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__header" data-animate="fade-up">
+      <span class="eyebrow">Aanbod</span>
+      <h2>Alle aandacht voor jouw moment</h2>
+      <p>Mix & match onze services of boek een volledige stylingroute. Elk voorstel komt met moodboards, materialen en planning zodat je precies weet wat je ontvangt.</p>
+    </div>
+    <div class="grid" data-animate="fade-up">
+      <article class="card">
+        <h3 class="card__title">Keepsake gift boxes</h3>
+        <p class="card__body">Luxe cadeauboxen met op maat gekozen treats, linten en personalisatie.</p>
+        <ul class="card__list">
+          <li>Welkomstpakketten voor bruiloften</li>
+          <li>Bedankjes voor babyshower of geboorte</li>
+          <li>Corporate gifting op maat</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3 class="card__title">Stationery & uitnodigingen</h3>
+        <p class="card__body">Van save-the-dates tot tafelnummers: elke printlijn past bij jouw kleurenpalet.</p>
+        <ul class="card__list">
+          <li>Premium papier, folie en embossing</li>
+          <li>Tafelkaarten & menukaarten</li>
+          <li>Gepersonaliseerde enveloppenservice</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3 class="card__title">Table styling kits</h3>
+        <p class="card__body">Gestylede tablescapes met runners, kaarsen en florals in Rhode-inspiratie.</p>
+        <ul class="card__list">
+          <li>Volledige styling voor diners of high teas</li>
+          <li>Mix van keramiek, glaswerk en linnen</li>
+          <li>Setup- en breakdownservice op aanvraag</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3 class="card__title">Baby & family moments</h3>
+        <p class="card__body">Zachte tinten en speelse details voor gender reveals, kraamfeesten en verjaardagen.</p>
+        <ul class="card__list">
+          <li>Concepten voor babyshower of geboorte</li>
+          <li>Guestbook corners en treat walls</li>
+          <li>Persoonlijke cadeaus voor familie</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section process-section">
+  <div class="container">
+    <div class="section__header" data-animate="fade-up">
+      <span class="eyebrow">Werkwijze</span>
+      <h2>Van eerste idee tot bezorging</h2>
+      <p>We begeleiden je stap voor stap zodat je zorgeloos kunt genieten van het feestmoment.</p>
+    </div>
+    <ol class="process-list" data-animate="fade-up">
+      <li class="process-item">
+        <h3>1. Verzoek & intake</h3>
+        <p>Dien je verzoek in of plan een gesprek. We bespreken wishlist, budget en planning.</p>
+      </li>
+      <li class="process-item">
+        <h3>2. Concept & samples</h3>
+        <p>Je ontvangt moodboards, kleurvoorstellen en fysiek materiaal indien gewenst.</p>
+      </li>
+      <li class="process-item">
+        <h3>3. Productie & styling</h3>
+        <p>Na akkoord gaan we aan de slag in het atelier. Updates ontvang je per mail.</p>
+      </li>
+      <li class="process-item">
+        <h3>4. Levering & nazorg</h3>
+        <p>We leveren persoonlijk of per koerier en checken na afloop of alles naar wens was.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__header" data-animate="fade-up">
+      <span class="eyebrow">Portfolio</span>
+      <h2>Een glimp uit onze recente creaties</h2>
+      <p>Babyshower treats, wedding stationery en gepersonaliseerde cadeaudozen – elk project vertelt een verhaal.</p>
+    </div>
+    <div class="gallery-grid" data-animate="fade-up">
+      <figure>
+        <img src="{{ url_for('static', filename='img/gfts1.jpg') }}" alt="Soft beige giftbox met gepersonaliseerde linten">
+        <figcaption>Babyshower welcome kit in zand- en rosetinten.</figcaption>
+      </figure>
+      <figure>
+        <img src="{{ url_for('static', filename='img/gfts3.jpg') }}" alt="Stack van uitnodigingen met foliestempel">
+        <figcaption>Save-the-date kaart met goudfolie en linnen envelop.</figcaption>
+      </figure>
+      <figure>
+        <img src="{{ url_for('static', filename='img/gfts4.jpg') }}" alt="Tafelstyling in creme en taupe">
+        <figcaption>Tablescape met custom placecards en keramiek.</figcaption>
+      </figure>
+      <figure>
+        <img src="{{ url_for('static', filename='img/gfts5.jpg') }}" alt="Gepersonaliseerde attentie met droogbloemen">
+        <figcaption>Keepsake attentie met droogbloemen en signature parfum.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section--inquiry" id="verzoek">
+  <div class="form-board" data-animate="fade-up">
+    <div class="form-board__card">
+      <form id="requestForm" method="post" action="{{ url_for('submit_request') }}" novalidate data-endpoint="{{ url_for('api_create_inquiry') }}">
+        <h2 class="form-board__title">Start jouw verzoek</h2>
+        <p class="form-board__intro">Vul het formulier in en we reageren binnen 48 uur met een voorstel of intake-afspraak.</p>
+        <div class="form__group">
+          <label for="name">Naam</label>
+          <input type="text" id="name" name="name" required placeholder="Voor- en achternaam" value="{{ form.get('name','') }}">
+        </div>
+        <div class="form__group form__group--split">
+          <div>
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required placeholder="jij@example.com" value="{{ form.get('email','') }}">
+          </div>
+          <div>
+            <label for="phone">Telefoon</label>
+            <input type="tel" id="phone" name="phone" required placeholder="06 12 34 56 78" value="{{ form.get('phone','') }}">
+          </div>
+        </div>
+        <div class="form__group form__group--split form__group--address">
+          <div>
+            <label for="street">Straat en huisnummer</label>
+            <input type="text" id="street" name="street" placeholder="Westblaak 123" value="{{ form.get('street','') }}">
+          </div>
+          <div>
+            <label for="city">Plaats</label>
+            <input type="text" id="city" name="city" placeholder="Rotterdam" value="{{ form.get('city','') }}">
+          </div>
+          <div>
+            <label for="postcode">Postcode</label>
+            <input type="text" id="postcode" name="postcode" placeholder="3012 KJ" value="{{ form.get('postcode','') }}">
+          </div>
+        </div>
+        <div class="form__group">
+          <label for="service">Aanvraag</label>
+          {% set service_value = form.get('service','') %}
+          <select id="service" name="service" required>
+            <option value="">Maak een keuze</option>
+            <option value="uitnodigingen"{% if service_value == 'uitnodigingen' %} selected{% endif %}>Uitnodigingen & stationery</option>
+            <option value="bedankjes"{% if service_value == 'bedankjes' %} selected{% endif %}>Keepsake gift boxes</option>
+            <option value="baby-geboorte"{% if service_value == 'baby-geboorte' %} selected{% endif %}>Babyshower & geboorte</option>
+            <option value="tafel-styling"{% if service_value == 'tafel-styling' %} selected{% endif %}>Table styling kits</option>
+            <option value="workshop"{% if service_value == 'workshop' %} selected{% endif %}>Workshop of team event</option>
+            <option value="anders"{% if service_value == 'anders' %} selected{% endif %}>Anders, vertel meer</option>
+          </select>
+        </div>
+        <div class="form__group form__group--split">
+          <div>
+            <label for="eventDate">Datum of periode</label>
+            <input type="date" id="eventDate" name="eventDate" value="{{ form.get('eventDate','') }}">
+          </div>
+          <div>
+            <label for="budget">Indicatie budget</label>
+            {% set budget_value = form.get('budget','') %}
+            <select id="budget" name="budget">
+              <option value="">Aanbevolen range</option>
+              <option value="tot-250"{% if budget_value == 'tot-250' %} selected{% endif %}>Tot EUR250</option>
+              <option value="250-750"{% if budget_value == '250-750' %} selected{% endif %}>EUR250 - EUR750</option>
+              <option value="750-1500"{% if budget_value == '750-1500' %} selected{% endif %}>EUR750 - EUR1500</option>
+              <option value="1500-plus"{% if budget_value == '1500-plus' %} selected{% endif %}>Meer dan EUR1500</option>
+            </select>
+          </div>
+        </div>
+        <div class="form__group">
+          <label for="message">Vertel ons over jouw moment</label>
+          <textarea id="message" name="message" rows="4" required placeholder="Locatie, aantal gasten, gewenste sfeer">{{ form.get('message','') }}</textarea>
+        </div>
+        <div class="form__group">
+          <label class="checkbox">
+            <input type="checkbox" id="updates" name="updates"{% if form.get('updates') %} checked{% endif %}>
+            <span>Stuur mij atelier updates en sneak peeks.</span>
+          </label>
+        </div>
+        <button class="btn btn--primary btn--full" type="submit" id="submitBtn"><span>Verstuur mijn verzoek</span></button>
+        <p class="form__feedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="form-board__card form-board__card--meta">
+      <div class="meta-block">
+        <h3>Adres</h3>
+        <p>Westblaak 123<br>3012 KJ Rotterdam</p>
+      </div>
+      <div class="meta-block">
+        <h3>Contact</h3>
+        <p><a href="mailto:imanesgiftatelier@gmail.com">imanesgiftatelier@gmail.com</a><br><a href="tel:+31612345678">+31 6 12 34 56 78</a></p>
+      </div>
+      <div class="meta-block">
+        <h3>Volg ons</h3>
+        <p><a href="https://www.instagram.com/imanesgiftatelier?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.tiktok.com/@imanesgiftatelier" target="_blank" rel="noopener">TikTok</a></p>
+      </div>
+      <div class="meta-block">
+        <h3>Openingstijden atelier</h3>
+        <p>Bezoek op afspraak - di t/m za<br>Digitale consults wereldwijd</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
